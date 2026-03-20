@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Logo Interactivo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #121212;
+      color: white;
+    }
+
+    .logo-container {
+      width: 120px;
+      height: 120px;
+      border-radius: 80%;
+      background: #1DB954;
+      position: relative;
+      margin-bottom: 20px;
+      stroke-linecap: round;
+      transition: all 0.3s ease;
+      justify-content: flex; gap: 20px;
+    }
+    
+
+    .waves {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120px;
+      stroke-linecap: round;
+      height: 120px;
+    }
+
+    .wave {
+      position: absolute;
+      border-style: solid;
+      border-color: black transparent transparent transparent;
+      border-radius: 100%;
+      stroke-linecap: round;
+      left: 50%;
+      transform: translateX(-50%) rotate(0deg);
+      overflow: hidden;
+      justify-content: space-between;
+    }
+
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #229a4c;
+      color: white;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>Logo Spotify Interactivo</h2>
+
+  <div class="logo-container" id="logo">
+  <div class="contenedor">
+    <svg viewBox="0 0 168 168" width="120" height="120">
+      
+      <path d="M30 60 C 80 40, 120 50, 140 65"
+        stroke="black"
+        stroke-width="12"
+        fill="none"
+        stroke-linecap="round"
+      />
+
+      <path d="M35 85 C 85 70, 115 80, 135 95"
+        stroke="black"
+        stroke-width="10"
+        fill="none"
+        stroke-linecap="round"
+      />
+
+      <path d="M40 110 C 85 95, 110 105, 125 115"
+        stroke="black"
+        stroke-width="9"
+        fill="none"
+        stroke-linecap="round"
+      />
+
+    </svg>
+  </div>
+</div>
+
+  <div class="controls">
+    <button onclick="cambiarColor()">Cambiar Color</button>
+    <button onclick="aumentarTamano()">Aumentar Tamaño</button>
+    <button onclick="reducirTamano()">Reducir Tamaño</button>
+    <button onclick="rotar()">Rotar</button>
+    <button onclick="alterarLineas()">Alterar Líneas</button>
+    <button onclick="resetear()">Reset</button>
+  </div>
+
+  <script>
+    const logo = document.getElementById('logo');
+    const waves = document.querySelectorAll('.wave');
+
+    let size = 200;
+    let rotation = 0;
+    let grosor = 10;
+
+    function aplicarEstilosBase() {
+      waves.forEach((wave, index) => {
+        const scale = 100 - index * 15;
+        const offset = (120 - (120 * (scale / 100))) / 2 + index * 5;
+
+        wave.style.borderWidth = grosor + 'px';
+        wave.style.width = scale + '%';
+        wave.style.height = scale + '%';
+        wave.style.top = offset + 'px';
+      });
+    }
+
+    function cambiarColor() {
+      const colores = ['#1DB954', '#ff4d4d', '#4da6ff', '#ffd11a', '#b366ff'];
+      const random = colores[Math.floor(Math.random() * colores.length)];
+      logo.style.background = random;
+    }
+
+    function aumentarTamano() {
+      size += 20;
+      logo.style.width = size + 'px';
+      logo.style.height = size + 'px';
+      aplicarEstilosBase();
+    }
+
+    function reducirTamano() {
+      size = Math.max(100, size - 20);
+      logo.style.width = size + 'px';
+      logo.style.height = size + 'px';
+      aplicarEstilosBase();
+    }
+
+    function rotar() {
+      rotation += 20;
+      logo.style.transform = `rotate(${rotation}deg)`;
+    }
+
+    function alterarLineas() {
+  // valores distintos para cada línea
+  const grosores = [
+    14 + Math.random() * 6,
+    10 + Math.random() * 6,
+    6 + Math.random() * 6
+  ];
+
+  lineas.forEach((l, i) => {
+    l.setAttribute("stroke-width", grosores[i]);
+  });
+}
+
+    function resetear() {
+      size = 200;
+      rotation = 0;
+      grosor = 10;
+
+      logo.style.width = '200px';
+      logo.style.height = '200px';
+      logo.style.transform = 'rotate(0deg)';
+      logo.style.background = '#1DB954';
+
+      aplicarEstilosBase();
+    }
+
+    aplicarEstilosBase();
+  </script>
+
+</body>
+</html>
